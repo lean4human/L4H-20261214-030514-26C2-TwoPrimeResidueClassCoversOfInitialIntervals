@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a natural number $X$ such that for every natural number $x\\ge X$",
+      "id": "eventual-threshold",
+      "lean_fragment": "∃ X : ℕ, ∀ x : ℕ, X ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "把所有满足 $p\\le x$ 的素数划分为两个互不相交的非空集合 $A$ 和 $B$",
+      "id": "prime-domain-and-partition",
+      "lean_fragment": "A.Nonempty ∧\n      B.Nonempty ∧\n      A ∪ B = (Finset.Icc 2 x).filter Nat.Prime ∧\n      A ∩ B = ∅",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and choose a residue class $a_p$ modulo each such prime $p$",
+      "id": "one-residue-per-prime",
+      "lean_fragment": "∃ residue : ℕ → ℕ, ∃ A B : Finset ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个满足 $0\\le n<x$ 的整数 $n$",
+      "id": "initial-interval",
+      "lean_fragment": "∀ n : ℕ, n < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are primes $p\\in A$ and $q\\in B$ satisfying $n\\equiv a_p\\pmod p$",
+      "id": "cover-by-A",
+      "lean_fragment": "(∃ p : ℕ, p ∈ A ∧ n % p = residue p % p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q\\in B$，满足 $n\\equiv a_p\\pmod p$ 和 $n\\equiv a_q\\pmod q$",
+      "id": "cover-by-B",
+      "lean_fragment": "(∃ p : ℕ, p ∈ A ∧ n % p = residue p % p) ∧\n      (∃ q : ℕ, q ∈ B ∧ n % q = residue q % q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partition and the residue classes may depend on $x$. Once chosen, the classes are fixed for that $x$.",
+      "id": "choices-fixed-for-length",
+      "lean_fragment": "∀ x : ℕ, X ≤ x →\n  ∃ residue : ℕ → ℕ, ∃ A B : Finset ℕ,\n    (A.Nonempty ∧\n      B.Nonempty ∧\n      A ∪ B = (Finset.Icc 2 x).filter Nat.Prime ∧\n      A ∩ B = ∅) ∧\n    (∀ n : ℕ, n < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "用于覆盖 $n$ 的素数 $p$ 和 $q$ 可以随 $n$ 变化。",
+      "id": "witnesses-vary-with-point",
+      "lean_fragment": "∀ n : ℕ, n < x →\n      (∃ p : ℕ, p ∈ A ∧ n % p = residue p % p) ∧\n      (∃ q : ℕ, q ∈ B ∧ n % q = residue q % q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f6cc75a158c741cdccea7f25b304bd0ec0d3cd5e",
+  "reading": {
+    "en": {
+      "contribution": "This entry gives bilingual statements of the quantified interpretation and a Lean target that fixes the interval, prime bound, choices and two simultaneous covers. Either a proof or a disproof answers the stated interpretation.",
+      "credit": "Paul Erdős and Ronald L. Graham asked the sieve question in their 1980 monograph. T. F. Bloom's Erdős Problems records the interpretation used here. The Formal Conjectures authors formalized that interpretation.",
+      "motivation": "Can one choose a single residue class for each small prime and split the primes so that each group covers every point of the same initial interval? The eventual requirement asks for such a cover at every sufficiently large length.",
+      "statement": "Does there exist a natural number $X$ such that for every natural number $x\\ge X$ one can partition the primes $p\\le x$ into disjoint nonempty sets $A$ and $B$ and choose a residue class $a_p$ modulo each such prime $p$, so that for every integer $n$ with $0\\le n<x$ there are primes $p\\in A$ and $q\\in B$ satisfying $n\\equiv a_p\\pmod p$ and $n\\equiv a_q\\pmod q$?",
+      "title": "Erdős Problem 467 on two prime residue class covers of an initial interval"
+    },
+    "zh": {
+      "contribution": "本条用双语题面和 Lean 目标明确区间端点、素数上界、剩余类选择及两组同时覆盖的条件。证明或否证都能回答所采用版本的提问。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在一九八零年的专著中提出筛法问题。T. F. Bloom 编辑的 Erdős Problems 给出本条采用的重述。Formal Conjectures 作者组将该重述形式化。",
+      "motivation": "为每个小素数选一个剩余类后，能否把这些素数分成两组，让每组都覆盖同一个初始区间的每个整数？问题要求所有充分大的区间长度都有这样的覆盖。",
+      "statement": "是否存在自然数 $X$，使得对每个自然数 $x\\ge X$，都能把所有满足 $p\\le x$ 的素数划分为两个互不相交的非空集合 $A$ 和 $B$，并为每个这样的素数 $p$ 选定一个模 $p$ 的剩余类 $a_p$，使得对每个满足 $0\\le n<x$ 的整数 $n$，都存在素数 $p\\in A$ 和 $q\\in B$，满足 $n\\equiv a_p\\pmod p$ 和 $n\\equiv a_q\\pmod q$？",
+      "title": "埃尔德什第 467 题（两组素数剩余类分别覆盖初始区间）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-030514-26C2-TwoPrimeResidueClassCoversOfInitialIntervals",
+  "review_scope": {
+    "boundary_cases": "长度等于阈值时纳入要求，覆盖点包括零且在 x 之前结束。素数长度 x 自身是合法模数。长度为零到二时达不到两个组非空。",
+    "correspondence": {
+      "conclusion": "在每个这样的长度上，所选固定数据使每个区间点同时命中两组各一个剩余类。证明给出某个自然数尾段的存在性，否证给出覆盖失败的任意大长度。",
+      "correspondence": "将固定声明的自然数 atTop 上 eventually 展开成自然数尾段，再展开 primesUpTo、PrimePartitionUpTo 与 CongruenceCover。冻结目标逐项保留了选择顺序、划分等式、端点和逐组同余。",
+      "definitions": "两组是自然数有限集合。用闭区间从二到 x 的素数筛选定义全部可用模数，用自然数代表函数及模余数相等定义每个所选剩余类。",
+      "hypotheses": "存在自然数阈值。每个达到阈值的自然数长度各有一套划分和代表值。划分需完整、互斥且两组均非空。覆盖点是半开初始区间的所有整数。",
+      "reviewer": "site-review-SQ9YRiC1pDXKZqVHDb4SDSD8cS3RVubGW5CI802rE0Y",
+      "scope": "准入涵盖第 467 题的完整重述。印本使用严格的素数上界，未确定长度量词和区间下端点。固定上游提供陈述及其定义，证明体为 sorry。",
+      "source_statement": "Erdős 与 Graham 的 1980 年专著印本第 93 页提出双组筛覆盖。本站题面明示采用 Erdős Problems 第 467 题对该问题的重述，并以固定 Formal Conjectures 声明确立被覆盖点的自然数域。"
+    },
+    "dependencies": "每个 x 决定可用素数与区间。划分和代表表可以随 x 变，覆盖见证可以随 n 变。目标仅导入 Mathlib，未调用上游声明。",
+    "domains": "X、x、n、p、q 以及内部代表都取自然数。双语题面中非负整数 n 与这一自然数域等价。所有组成员是从二到 x 的素数。",
+    "nonvacuity": "自然数尾部总有元素。任一合法划分至少含两个素数，覆盖区间因而非空。两个覆盖条件须在同一划分和同一张代表表下逐点满足。",
+    "preparer": "site-publication-f6cc75a158c741cdccea7f25b304bd0ec0d3cd5e",
+    "reviewer": "site-review-SQ9YRiC1pDXKZqVHDb4SDSD8cS3RVubGW5CI802rE0Y",
+    "source_sha256": "e4851f033f106ebe2a22ae87144f3c90f91c86908a6c5c709cc7ada4b14111a7",
+    "target_digest": "253ca3693f1792915ade979c92b70d079a1e8849a6b26de9523be24734e2d69c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Printed page 93, paragraph beginning “A problem on sieves”. The quantified interpretation is Erdős Problems #467.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Ronald L. Graham posed the sieve question. Erdős Problems supplied the restatement used here. The Formal Conjectures authors provided the corresponding Lean declaration.",
+    "revision": "f6cc75a158c741cdccea7f25b304bd0ec0d3cd5e",
+    "sha256": "e4851f033f106ebe2a22ae87144f3c90f91c86908a6c5c709cc7ada4b14111a7"
+  },
+  "source_digest": "e4851f033f106ebe2a22ae87144f3c90f91c86908a6c5c709cc7ada4b14111a7",
+  "sources": {
+    "README.md": {
+      "sha256": "e4851f033f106ebe2a22ae87144f3c90f91c86908a6c5c709cc7ada4b14111a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ X : ℕ, ∀ x : ℕ, X ≤ x →\n  ∃ residue : ℕ → ℕ, ∃ A B : Finset ℕ,\n    (A.Nonempty ∧\n      B.Nonempty ∧\n      A ∪ B = (Finset.Icc 2 x).filter Nat.Prime ∧\n      A ∩ B = ∅) ∧\n    (∀ n : ℕ, n < x →\n      (∃ p : ℕ, p ∈ A ∧ n % p = residue p % p) ∧\n      (∃ q : ℕ, q ∈ B ∧ n % q = residue q % q))\n)\n",
+    "state": "preparing",
+    "target_digest": "253ca3693f1792915ade979c92b70d079a1e8849a6b26de9523be24734e2d69c"
+  },
+  "target_id": "proposition"
+}
