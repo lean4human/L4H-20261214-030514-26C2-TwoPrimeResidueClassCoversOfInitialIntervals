@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "长度等于 X 时仍须覆盖。对小于 X 的有限多个长度，蕴含式不施加覆盖要求。",
+      "clause": "eventual-threshold",
+      "conclusion": "达到阈值的每个长度都必须有合法划分和覆盖，证明该全称尾段即给出肯定答案。",
+      "definitions": "固定上游在自然数的 atTop 滤子上使用 eventually。其尾段定义正是存在 X 使所有 x ≥ X 均满足谓词。",
+      "dependencies": "长度以下的存在式使用该次 x 来形成素数集合和覆盖区间。所有受检长度共用同一个阈值见证，更大的阈值也可以作见证。",
+      "hypotheses": "对每个长度只要求 X ≤ x。X 和 x 的非负性由自然数类型保证，没有固定或额外指定阈值。",
+      "nonvacuity": "任一自然数阈值的尾段包含 X 本身和任意更大自然数，无法选取一个空尾段来满足目标。",
+      "quantifiers": "先存在一个自然数阈值 X，再全称量化自然数长度 x。阈值在所有长度之间共用。",
+      "scope_and_credit": "充分大长度的明确量化来自 T. F. Bloom 编辑的第 467 题重述。1980 年印本留下了长度量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 x 本身是素数时必须将它归入恰好一组。x 小于三时素数不够分成两个非空组。",
+      "clause": "prime-domain-and-partition",
+      "conclusion": "显式并集与交集等式实现了素数集合的完整划分，使两个覆盖见证在全区间使用同一个分组。",
+      "definitions": "Finset.Icc 2 x 包含端点，Nat.Prime 过滤后正是所有不超过 x 的素数。空交集给出互斥性。",
+      "dependencies": "同一个 x 决定素数上界和区间长度。成员的素性与上界由并集等式和过滤条件共同推出。",
+      "hypotheses": "两集分别需要 Nonempty，且并集等于完整的有界素数集。因此没有组外素数或组内合数可供选择。",
+      "nonvacuity": "组非空是独立的合取条件。即使 x 为零且覆盖的全称条件没有实例，划分仍然不存在。",
+      "quantifiers": "每个受检长度各有一对存在量化的有限集 A、B，两集的并集等式约束其中所有成员。",
+      "scope_and_credit": "这里采用 Erdős Problems 第 467 题及固定上游的包含端点约定。印本第 93 页使用严格的素数上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零剩余类合法，表值可大于等于模数。两侧取模将表值归约，所以没有额外的代表元大小假设。",
+      "clause": "one-residue-per-prime",
+      "conclusion": "同一素数在整个区间中贡献一个模自身的剩余类，表的总性允许对无关输入任意填值。",
+      "definitions": "表中自然数经过对对应素数取余后确定一个剩余类。每个整数剩余类都有自然数代表，通常取零至 p 减一。",
+      "dependencies": "自然语言可先选划分再选表，Lean 的两个存在量词可交换。两者都处于长度量词之内、逐点量词之外。",
+      "hypotheses": "仅两个分组中的素数能读取表值用于覆盖。所有这类素数均至少为二，因此使用的是正模数同余。",
+      "nonvacuity": "覆盖要求 n 的余数等于该次预选表的余数。只提供一个任意函数无法自动满足每个点的覆盖。",
+      "quantifiers": "存在一张自然数到自然数的表，每个素数输入只对应一个值。自然数函数对两组共同生效。",
+      "scope_and_credit": "每个素数一个固定剩余类承接了印本的选取条件。将代表写成自然数函数来自 Formal Conjectures 的同题声明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 x 正时包含零和 x 减一，排除 x 及所有负整数。x 等于零时区间为空。",
+      "clause": "initial-interval",
+      "conclusion": "两组须覆盖同一整个半开初始区间，且两条覆盖见证条件适用于每个整数点。",
+      "definitions": "整数区间中的条件零小于等于 n 与自然数的取值范围相同。转换后仍保留严格上界 n < x。",
+      "dependencies": "n 的上界与筛选素数所用长度 x 是同一参数。非负整数转成自然数后，对正模数的同余意义一致。",
+      "hypotheses": "覆盖点接受零与所有合适的正整数。点本身没有素数条件，也无需属于划分中的任一组。",
+      "nonvacuity": "任何合法划分都至少需要两个素数，因而其长度至少为三，相应初始区间确实包含覆盖点。",
+      "quantifiers": "对固定长度和数据，全称量化自然数 n。只需为严格小于长度的那些 n 提供两组覆盖。",
+      "scope_and_credit": "网站用 n 小于 x 表述覆盖，固定上游明确规定 n 为自然数。印本文字未写覆盖区间的下端点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如果零取为覆盖点，第一组需有取零剩余类的素数。x 为素数时也可在归入 A 后作为见证。",
+      "clause": "cover-by-A",
+      "conclusion": "第一项要求每个 n 落在 A 至少一项所选剩余类中。它与 B 的覆盖条件同时成立。",
+      "definitions": "同余写为 n 对 p 的余数等于所选代表对 p 的余数。p 是自然数且由 A 的成员约束推出素性。",
+      "dependencies": "A 和 residue 已在逐点覆盖之前选定。同一个 p 的代表不因见证了不同点而改变。",
+      "hypotheses": "只有 A 的成员可作为第一组见证，故 p 至少为二且不超过 x。该条件由之前选好的划分提供。",
+      "nonvacuity": "A 非空本身不保证 n 被覆盖。见证必须同时满足组成员条件与该点的取模等式。",
+      "quantifiers": "每个受检点 n 要有一个 A 内素数 p。这个存在量词在逐点量词之内，允许各点使用不同素数。",
+      "scope_and_credit": "该同余对应印本所问的第一组覆盖。独立的 p 见证是网站重述和固定 Lean 对两组覆盖的明确表达。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零与 x 减一也需要 B 的见证。见证素数没有额外的大小次序条件，可以大于被覆盖点。",
+      "clause": "cover-by-B",
+      "conclusion": "每个 n 至少各有一个来自 A、B 的覆盖。同组中的两个命中无法替代另一组的见证。",
+      "definitions": "第二条同余检验 n 和代表 residue q 对 q 的余数。两个存在式的合取对应同一点同时满足两组要求。",
+      "dependencies": "两条同余的模数各自来自同一划分，代表值均从先前选定的同一张表按素数读取。",
+      "hypotheses": "q 必须属于 B，划分条件保证 q 是区间上界内的素数。空交集进一步保证 p 和 q 不相等。",
+      "nonvacuity": "即使第一组已经覆盖了整个区间，第二组的存在式仍必须逐点独立满足。",
+      "quantifiers": "同一个 n 有 B 内的存在见证 q，也有 A 内的存在见证 p。两个存在量词分别给出各自的素数。",
+      "scope_and_credit": "两组同时覆盖是原段落和第 467 题的核心。相关第 689 题要求每点有两次覆盖，省去对共同分组的要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从长度 x 走到 x 加一时，素数集合可能变化，两次可以重选全部数据。固定长度内两端使用同一数据。",
+      "clause": "choices-fixed-for-length",
+      "conclusion": "同一长度内每个点共用所选划分和代表函数。各长度之间允许独立选择，目标没有一致性条件。",
+      "definitions": "每次选取的数据由两个有限集和一张代表函数组成。全区间对其作同一次合取检验。",
+      "dependencies": "全称 n 约束绑定在已选定数据的合取内。覆盖点只可决定其见证素数，不能改动表值或分组。",
+      "hypotheses": "对每个到达阈值的 x 才要求一次存在见证，而且所选两个有限集必须满足完整素数划分。",
+      "nonvacuity": "先固定全区间的数据才可检验覆盖，排除了为每个 n 单独设置 residue p 等于 n 来制造命中的做法。",
+      "quantifiers": "表和划分的存在量词置于全称 x 与全称 n 之间，前者允许按长度选择，后者使选择按长度固定。",
+      "scope_and_credit": "英文假设展开了第 467 题的选择顺序。正式上游和冻结目标都将划分和代表的选择置于逐点覆盖之外。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一个素数可覆盖相差其倍数的多个点。由于两组互斥，同一点的左右模数始终不同。",
+      "clause": "witnesses-vary-with-point",
+      "conclusion": "点逐个获得两个局部存在见证，覆盖结论没有要求同一对素数覆盖全部点或唯一覆盖。",
+      "definitions": "见证是令模同余成立的组内素数。Lean 用两个局部存在式表达覆盖，不需要构造全部见证的选择函数。",
+      "dependencies": "n 的个体变化只影响选择 p 和 q。组成员约束与余数表把见证限制在事先选定的数据上。",
+      "hypotheses": "候选点须满足 n < x，见证须各自属于指定组。每一条同余仍使用长度所选的那张代表表。",
+      "nonvacuity": "每点至少有一对见证是明确可失败的谓词。只在少量长度或少量区间点找到见证都不足以推出目标。",
+      "quantifiers": "全称量化 n 后分别存在 p、q。所以见证可以随 n 变化，也可以在多个点上复用。",
+      "scope_and_credit": "中文假设准确展开了网站重述中 for all n 后的 there exist some p and q。固定声明重复了这一量词顺序。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a429a6efbfcd9979cea13be4b5cb7fdc6ac5b999f8a6407a37a6b2cfe3fddc37",
+  "repository": "lean4human/L4H-20261214-030514-26C2-TwoPrimeResidueClassCoversOfInitialIntervals",
+  "reviewer_operation": "site-review-SQ9YRiC1pDXKZqVHDb4SDSD8cS3RVubGW5CI802rE0Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结稿在两种语言中采用固定网页第 467 题的单一是非问题，并用 Formal Conjectures 的自然数区间消除 n 的下端点歧义。印本第 93 页给出历史原问，素数严格小于印本的 n，区间长度量词和覆盖域下端点没有明写。同页的约数前缀和等问题各自另起。第 467 题的两组覆盖是同一组数据必须满足的并列条件。冻结命题展开自然数上 eventually 的尾段量词及全部三个定义，无需再挑选判据。证明 P 可接受为所有充分大长度的肯定答案。经典逻辑下，否证 P 等价于每个自然数阈值之上都有某一长度使任何合法划分和预选剩余类均不能实现双覆盖。单个失败长度和有限次成功均无法判定该尾段命题。固定上游同题声明以 sorry 占位，现有引文证据支持归功于形式化陈述。题仓准入和证明状态由本站对应正式回执确认。",
+  "source_digest": "e4851f033f106ebe2a22ae87144f3c90f91c86908a6c5c709cc7ada4b14111a7",
+  "target_id": "proposition"
+}
