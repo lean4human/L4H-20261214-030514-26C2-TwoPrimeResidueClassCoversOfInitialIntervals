@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "253ca3693f1792915ade979c92b70d079a1e8849a6b26de9523be24734e2d69c",
-      "source": {
-        "revision": "f6cc75a158c741cdccea7f25b304bd0ec0d3cd5e",
-        "path": "README.md",
-        "sha256": "e4851f033f106ebe2a22ae87144f3c90f91c86908a6c5c709cc7ada4b14111a7",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Printed page 93, paragraph beginning “A problem on sieves”. The quantified interpretation is Erdős Problems #467.",
-        "prior_credit": "Paul Erdős and Ronald L. Graham posed the sieve question. Erdős Problems supplied the restatement used here. The Formal Conjectures authors provided the corresponding Lean declaration."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a natural number $X$ such that for every natural number $x\\ge X$ one can partition the primes $p\\le x$ into disjoint nonempty sets $A$ and $B$ and choose a residue class $a_p$ modulo each such prime $p$, so that for every integer $n$ with $0\\le n<x$ there are primes $p\\in A$ and $q\\in B$ satisfying $n\\equiv a_p\\pmod p$ and $n\\equiv a_q\\pmod q$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什第 467 题（两组素数剩余类分别覆盖初始区间）",
           "value": "明确区间长度的量词、区间端点和覆盖条件。两个互不相交的素数组各自覆盖整个初始区间，每个素数各选一个剩余类。证明或否证该命题即可回答此版本的第 467 题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度等于阈值时纳入要求，覆盖点包括零且在 x 之前结束。素数长度 x 自身是合法模数。长度为零到二时达不到两个组非空。",
+        "correspondence": {
+          "conclusion": "在每个这样的长度上，所选固定数据使每个区间点同时命中两组各一个剩余类。证明给出某个自然数尾段的存在性，否证给出覆盖失败的任意大长度。",
+          "correspondence": "将固定声明的自然数 atTop 上 eventually 展开成自然数尾段，再展开 primesUpTo、PrimePartitionUpTo 与 CongruenceCover。冻结目标逐项保留了选择顺序、划分等式、端点和逐组同余。",
+          "definitions": "两组是自然数有限集合。用闭区间从二到 x 的素数筛选定义全部可用模数，用自然数代表函数及模余数相等定义每个所选剩余类。",
+          "hypotheses": "存在自然数阈值。每个达到阈值的自然数长度各有一套划分和代表值。划分需完整、互斥且两组均非空。覆盖点是半开初始区间的所有整数。",
+          "reviewer": "site-review-SQ9YRiC1pDXKZqVHDb4SDSD8cS3RVubGW5CI802rE0Y",
+          "scope": "准入涵盖第 467 题的完整重述。印本使用严格的素数上界，未确定长度量词和区间下端点。固定上游提供陈述及其定义，证明体为 sorry。",
+          "source_statement": "Erdős 与 Graham 的 1980 年专著印本第 93 页提出双组筛覆盖。本站题面明示采用 Erdős Problems 第 467 题对该问题的重述，并以固定 Formal Conjectures 声明确立被覆盖点的自然数域。"
+        },
+        "dependencies": "每个 x 决定可用素数与区间。划分和代表表可以随 x 变，覆盖见证可以随 n 变。目标仅导入 Mathlib，未调用上游声明。",
+        "domains": "X、x、n、p、q 以及内部代表都取自然数。双语题面中非负整数 n 与这一自然数域等价。所有组成员是从二到 x 的素数。",
+        "evidence": {
+          "audit_sha256": "1b0c07208a6a0abf60e9e4e63133c20467ff723410648eae97007d4ba32bcd7a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a429a6efbfcd9979cea13be4b5cb7fdc6ac5b999f8a6407a37a6b2cfe3fddc37"
+        },
+        "nonvacuity": "自然数尾部总有元素。任一合法划分至少含两个素数，覆盖区间因而非空。两个覆盖条件须在同一划分和同一张代表表下逐点满足。",
+        "preparer": "site-publication-f6cc75a158c741cdccea7f25b304bd0ec0d3cd5e",
+        "reviewer": "site-review-SQ9YRiC1pDXKZqVHDb4SDSD8cS3RVubGW5CI802rE0Y",
+        "source_sha256": "e4851f033f106ebe2a22ae87144f3c90f91c86908a6c5c709cc7ada4b14111a7",
+        "target_digest": "253ca3693f1792915ade979c92b70d079a1e8849a6b26de9523be24734e2d69c"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Printed page 93, paragraph beginning “A problem on sieves”. The quantified interpretation is Erdős Problems #467.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the sieve question. Erdős Problems supplied the restatement used here. The Formal Conjectures authors provided the corresponding Lean declaration.",
+        "revision": "f6cc75a158c741cdccea7f25b304bd0ec0d3cd5e",
+        "sha256": "e4851f033f106ebe2a22ae87144f3c90f91c86908a6c5c709cc7ada4b14111a7"
+      },
+      "state": "ready",
+      "target_digest": "253ca3693f1792915ade979c92b70d079a1e8849a6b26de9523be24734e2d69c"
     }
   }
 }
