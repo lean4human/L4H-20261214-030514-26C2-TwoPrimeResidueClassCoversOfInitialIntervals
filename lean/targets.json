@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-030514-26C2-TwoPrimeResidueClassCoversOfInitialIntervals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "253ca3693f1792915ade979c92b70d079a1e8849a6b26de9523be24734e2d69c",
+      "source": {
+        "revision": "ee2265f3754ca71c5520c56683e67770f3f9bcfe",
+        "path": "README.md",
+        "sha256": "991070fffdba2a1b81c2d860d29bcb0a625f0a0756c7c6ae990e75e28d79b085",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Printed page 93, paragraph beginning “A problem on sieves”. The quantified interpretation is Erdős Problems #467.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the sieve question. Erdős Problems supplied the restatement used here. The Formal Conjectures authors provided the corresponding Lean declaration."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a natural number $X$ such that for every natural number $x\\ge X$ one can partition the primes $p\\le x$ into disjoint nonempty sets $A$ and $B$ and choose a residue class $a_p$ modulo each such prime $p$, so that for every integer $n$ with $0\\le n<x$ there are primes $p\\in A$ and $q\\in B$ satisfying $n\\equiv a_p\\pmod p$ and $n\\equiv a_q\\pmod q$?",
+          "title": "Erdős Problem 467 on two prime residue class covers of an initial interval",
+          "value": "Fixes the quantifier over the interval length, its endpoints, and the requirement that each of two disjoint groups of primes cover the whole interval with one chosen residue class per prime. A proof or disproof settles the stated interpretation of Erdős Problem 467."
+        },
+        "zh": {
+          "statement": "是否存在自然数 $X$，使得对每个自然数 $x\\ge X$，都能把所有满足 $p\\le x$ 的素数划分为两个互不相交的非空集合 $A$ 和 $B$，并为每个这样的素数 $p$ 选定一个模 $p$ 的剩余类 $a_p$，使得对每个满足 $0\\le n<x$ 的整数 $n$，都存在素数 $p\\in A$ 和 $q\\in B$，满足 $n\\equiv a_p\\pmod p$ 和 $n\\equiv a_q\\pmod q$？",
+          "title": "埃尔德什第 467 题（两组素数剩余类分别覆盖初始区间）",
+          "value": "明确区间长度的量词、区间端点和覆盖条件。两个互不相交的素数组各自覆盖整个初始区间，每个素数各选一个剩余类。证明或否证该命题即可回答此版本的第 467 题。"
+        }
+      }
+    }
+  }
 }
